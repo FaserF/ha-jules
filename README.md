@@ -3,10 +3,12 @@
   <h1>Google Jules (for Home Assistant) 🤖</h1>
   <p><strong>A secure, production-grade Home Assistant integration that monitors, dispatches, and controls autonomous AI coding sessions with Google Jules directly from your smart home.</strong></p>
 
-  [![HACS Custom](https://img.shields.io/badge/HACS-Custom-orange.svg?style=for-the-badge)](https://hacs.xyz)
+<!-- ha-marketplace:exclude-start -->
+  [![Home Assistant Marketplace (fka HACS) Custom](https://img.shields.io/badge/HACS-Custom-orange.svg?style=for-the-badge)](https://hacs.xyz)
   [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-jules/latest/jules.zip?label=Downloads%20(Current%20release)&style=for-the-badge)](https://github.com/FaserF/ha-jules/releases)
   [![GitHub Release](https://img.shields.io/github/v/release/FaserF/ha-jules?style=for-the-badge)](https://github.com/FaserF/ha-jules/releases)
   [![License](https://img.shields.io/github/license/FaserF/ha-jules?style=for-the-badge)](LICENSE)
+<!-- ha-marketplace:exclude-end -->
 </div>
 
 ---
@@ -76,12 +78,13 @@ With **ha-jules**, you bring your autonomous coding workflow directly into your 
 
 ---
 
+<!-- ha-marketplace:exclude-start -->
 ## 📦 Installation
 
-### HACS (Recommended)
+### Home Assistant Marketplace (fka HACS) (Recommended)
 
 1. Ensure [HACS](https://hacs.xyz/) is installed.
-2. In Home Assistant, open **HACS** > **Integrations** > **Custom repositories** (three dots top right).
+2. In Home Assistant, open **Home Assistant Marketplace (fka HACS)** > **Integrations** > **Custom repositories** (three dots top right).
 3. Add repository URL:
    ```text
    https://github.com/FaserF/ha-jules
@@ -100,6 +103,7 @@ With **ha-jules**, you bring your autonomous coding workflow directly into your 
 3. Restart Home Assistant.
 
 ---
+<!-- ha-marketplace:exclude-end -->
 
 ## ⚙️ Configuration
 

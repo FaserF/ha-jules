@@ -1,6 +1,7 @@
 {
   "name": "Google Jules",
   "hacs": "2.0.0",
+  "homeassistant": "2026.12.0",
   "zip_release": true,
   "filename": "jules.zip"
 }

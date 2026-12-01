@@ -1,6 +1,10 @@
 {
   "domain": "jules",
   "name": "Google Jules",
+  "categories": [
+    "ai_voice.ai_models",
+    "computers_network.cloud_developer_tools"
+  ],
   "codeowners": [
     "@faserf"
   ],
@@ -9,7 +13,7 @@
   "integration_type": "service",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/FaserF/ha-jules/issues",
+  "quality_scale": "platinum",
   "requirements": [],
-  "version": "1.0.0",
-  "quality_scale": "platinum"
+  "version": "1.0.0"
 }
