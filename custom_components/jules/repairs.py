@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import inspect
 from typing import Any
 
 from homeassistant.components.repairs import RepairsFlow, RepairsFlowResult
@@ -14,11 +15,29 @@ from .const import CONF_API_URL, DOMAIN
 ISSUE_AUTH_FAILED = "auth_failed_{entry_id}"
 ISSUE_CANNOT_CONNECT = "cannot_connect_{entry_id}"
 
+_SUPPORTS_ISSUE_CONFIG_ENTRY_ID = (
+    "config_entry_id" in inspect.signature(ir.async_create_issue).parameters
+)
+
+
+def _async_create_issue(
+    hass: HomeAssistant,
+    domain: str,
+    issue_id: str,
+    *,
+    config_entry_id: str | None = None,
+    **kwargs: Any,
+) -> None:
+    """Create a repair issue compatible with HA versions before and after 2026.12."""
+    if _SUPPORTS_ISSUE_CONFIG_ENTRY_ID and config_entry_id is not None:
+        kwargs["config_entry_id"] = config_entry_id
+    ir.async_create_issue(hass, domain, issue_id, **kwargs)
+
 
 @callback
 def async_create_auth_repair(hass: HomeAssistant, entry: ConfigEntry) -> None:
     """Create a repair issue for authentication failure."""
-    ir.async_create_issue(
+    _async_create_issue(
         hass,
         DOMAIN,
         ISSUE_AUTH_FAILED.format(entry_id=entry.entry_id),
@@ -50,7 +69,7 @@ def async_create_connection_repair(
     hass: HomeAssistant, entry: ConfigEntry, error: str
 ) -> None:
     """Create a repair issue for connection failure."""
-    ir.async_create_issue(
+    _async_create_issue(
         hass,
         DOMAIN,
         ISSUE_CANNOT_CONNECT.format(entry_id=entry.entry_id),
