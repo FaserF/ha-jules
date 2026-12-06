@@ -21,9 +21,11 @@
 | [🤖 Services & Automations](#-services--automations) | [🧑‍💻 Architecture](#-codebase-architecture) | [💖 Credits](#-credits--acknowledgements) | [📄 License](#-license) |
 
 ### Why use this integration?
+
 Google Jules is Google Labs' autonomous, asynchronous AI coding agent powered by Gemini models. It works on connected GitHub repositories, investigates issues, develops implementation plans, executes code modifications in secure sandboxes, and opens Pull Requests.
 
 With **ha-jules**, you bring your autonomous coding workflow directly into your Home Assistant smart home dashboard:
+
 - Monitor running coding sessions, pending reviews, and success/failure states in real-time.
 - Receive mobile push notifications when Jules opens a Pull Request or requests approval on a plan.
 - Dispatch new coding tasks straight from Home Assistant dashboards, voice assistants, or automated triggers.
@@ -86,9 +88,11 @@ With **ha-jules**, you bring your autonomous coding workflow directly into your 
 1. Ensure [HACS](https://hacs.xyz/) is installed.
 2. In Home Assistant, open **Home Assistant Marketplace (fka HACS)** > **Integrations** > **Custom repositories** (three dots top right).
 3. Add repository URL:
+
    ```text
    https://github.com/FaserF/ha-jules
    ```
+
 4. Category: **Integration**.
 5. Click **Add**, find **Google Jules**, and click **Download**.
 6. Restart Home Assistant.
@@ -97,9 +101,11 @@ With **ha-jules**, you bring your autonomous coding workflow directly into your 
 
 1. Download the latest `jules.zip` release from [Releases](https://github.com/FaserF/ha-jules/releases).
 2. Extract the `custom_components/jules` folder into your Home Assistant `<config_dir>/custom_components/` directory:
+
    ```text
    <config_dir>/custom_components/jules/
    ```
+
 3. Restart Home Assistant.
 
 ---
@@ -120,6 +126,7 @@ With **ha-jules**, you bring your autonomous coding workflow directly into your 
 ## 🛠️ Options Flow
 
 Click **Configure** on the Jules integration card to adjust settings at any time:
+
 - **Polling Interval**: Update frequency (default: 60 seconds).
 - **Auto-Approve Plans**: Toggle automatic plan approval.
 - **Default Repository**: Change target repository.
@@ -130,6 +137,7 @@ Click **Configure** on the Jules integration card to adjust settings at any time
 ## 🤖 Services & Automations
 
 ### `jules.create_session`
+
 Dispatch a coding task directly to Jules:
 
 ```yaml
@@ -143,6 +151,7 @@ data:
 ```
 
 ### `jules.approve_plan`
+
 Approve a pending plan:
 
 ```yaml
@@ -152,6 +161,7 @@ data:
 ```
 
 ### `jules.send_message`
+
 Send follow-up guidance:
 
 ```yaml
@@ -192,7 +202,6 @@ action:
 </div>
 
 ---
-
 
 ## 🔌 Recommended Hardware & Ecosystem Links
 
